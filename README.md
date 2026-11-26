@@ -49,3 +49,26 @@
 **Обычные команды выполняются из корня вашей копии репозитория.** Команды внутри Linux-контейнера явно отмечены. Не устанавливайте ПО на компьютеры кабинета самостоятельно. Если Docker недоступен, сообщите преподавателю.
 
 Преподавателю: [подготовка кабинета](teacher/PREFLIGHT.md), [план курса](teacher/PROGRAM_MAP.md), [отчёт о проверке](teacher/VALIDATION.md).
+
+## Мой результат
+
+Команды из корня проекта.
+
+docker build -f lab/Dockerfile -t devops-student:kt4 lab
+
+docker build -f docker/ansible.Dockerfile -t devops-course-ansible:base .
+
+docker compose -f compose.student.yaml --profile monitoring up -d
+
+docker compose -f compose.student.yaml run --rm ansible banner.yml
+
+Приложение: http://localhost:8080
+Баннер: http://localhost:8080/api/banner
+Цели Prometheus: http://localhost:9090/targets
+Grafana: http://localhost:3000
+
+В Grafana через Import можно загрузить evidence/K4-02-dashboard.json. Источник данных Workshop Prometheus. Если 9090 или 3000 заняты, можно задать WORKSHOP_PROMETHEUS_PORT и WORKSHOP_GRAFANA_PORT.
+
+Отчёты: https://github.com/kostarking/DevOps-course/tree/kt4/evidence
+
+CI: https://github.com/kostarking/DevOps-course/actions?query=branch%3Akt4

@@ -1,0 +1,48 @@
+{
+  "id": null,
+  "panels": [
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "workshop-prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "unit": "reqps"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "workshop-prometheus"
+          },
+          "expr": "rate(devops_http_requests_total{role=\"web\",status=\"200\"}[1m])",
+          "legendFormat": "HTTP 200",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Успешные запросы в секунду",
+      "type": "timeseries"
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "time": {
+    "from": "now-5m",
+    "to": "now"
+  },
+  "title": "Мастерская — HTTP-ответы web",
+  "uid": "kt4-workshop",
+  "version": 0
+}
